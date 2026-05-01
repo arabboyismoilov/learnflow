@@ -1,7 +1,11 @@
 import requests
+import os
 from typing import List, Optional
+from dotenv import load_dotenv
 
-MOODLE_BASE_URL = "http://localhost:8084"
+load_dotenv()
+
+MOODLE_BASE_URL = os.getenv("MOODLE_BASE_URL", "http://localhost:8084")
 
 def get_admin_token() -> Optional[str]:
     """Retrieves the admin token using provided credentials."""
